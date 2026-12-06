@@ -1,0 +1,12 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: custom_terms
+version: "1.0"
+sort: by_weight
+...
+你好	ni hao	1000
+世界	shi jie	1000
+开源输入法	kai yuan shu ru fa	2000
+小狼毫	xiao lang hao	1500
+中州韵	zhong zhou yun	1500

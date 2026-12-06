@@ -1,0 +1,76 @@
+__build_info:
+  rime_version: 1.13.1
+  timestamps:
+    default: 1796535609
+    default.custom: 1796536266
+    my_pinyin.custom: 0
+    my_pinyin.schema: 1796535651
+engine:
+  filters:
+    - uniquifier
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+key_binder:
+  bindings:
+    - {accept: minus, send: Page_Up, when: has_menu}
+    - {accept: equal, send: Page_Down, when: has_menu}
+    - {accept: comma, send: Page_Up, when: paging}
+    - {accept: period, send: Page_Down, when: has_menu}
+  import_preset: default
+menu:
+  page_size: 5
+punctuator:
+  half_shape:
+    "!": "！"
+    "(": "（"
+    ")": "）"
+    ",": "，"
+    .: "。"
+    ":": "："
+    ";": "；"
+    "?": "？"
+schema:
+  author:
+    - YourName
+  description: |
+    极简自定义全拼输入方案。
+
+  name: "我的全拼"
+  schema_id: my_pinyin
+  version: 1.0
+speller:
+  algebra:
+    - "abbrev/^([a-z]).+$/$1/"
+    - "abbrev/^([zcs]h).+$/$1/"
+  alphabet: zyxwvutsrqponmlkjihgfedcba
+  delimiter: " '"
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: ["中文", "英文"]
+  - name: full_shape
+    states: ["半角", "全角"]
+  - name: ascii_punct
+    states: ["。，", "．，"]
+translator:
+  dictionary: my_pinyin
+  preedit_format:
+    - "xform/([nl])v/$1ü/"
+    - "xform/([nl])ue/$1üe/"
+  prism: my_pinyin

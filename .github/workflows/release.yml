@@ -1,0 +1,21 @@
+name: Build and Release Rime Schema
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Rime Schema
+        run: |
+          mkdir -p dist
+          zip -r dist/my-rime-pinyin-${{ github.ref_name }}.zip \
+            cn_dicts/ default.yaml my_pinyin.schema.yaml my_pinyin.dict.yaml LICENSE
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

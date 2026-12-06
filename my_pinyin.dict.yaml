@@ -1,0 +1,12 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: my_pinyin
+version: "1.0"
+sort: by_weight
+import_tables:
+  - cn_dicts/custom_terms   # 引入自定义词库
+  # 正式使用时，可将雾凇拼音的词库放入 cn_dicts/ 并取消下方注释：
+  - cn_dicts/8105         # 基础单字表
+  - cn_dicts/base         # 基础常用词库
+...
